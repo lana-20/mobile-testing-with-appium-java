@@ -89,7 +89,7 @@ Log in, and ask for the welcome message straight away:
 
 <!-- part: code/section-05/src/test/java/course/WaitingTest.java -->
 ```java
-phone.findElement(By.id("welcomeText"));
+phone.findElement(AppiumBy.id("welcomeText"));
 ```
 
 ```
@@ -129,10 +129,10 @@ These all go inside `waiting().until(...)`, and come from `ExpectedConditions`:
 
 | Wait until | Use |
 |---|---|
-| you can see it | `visibilityOfElementLocated(By.id("welcomeText"))` |
-| it says something | `textToBePresentInElementLocated(By.id("formState"), "theme=dark")` |
-| it's gone | `invisibilityOfElementLocated(By.id("loginError"))` |
-| it can be pressed | `elementToBeClickable(By.id("loginBtn"))` |
+| you can see it | `visibilityOfElementLocated(AppiumBy.id("welcomeText"))` |
+| it says something | `textToBePresentInElementLocated(AppiumBy.id("formState"), "theme=dark")` |
+| it's gone | `invisibilityOfElementLocated(AppiumBy.id("loginError"))` |
+| it can be pressed | `elementToBeClickable(AppiumBy.id("loginBtn"))` |
 | a dialog is open | `alertIsPresent()` |
 
 "Can be pressed" means it's visible and switched on. It doesn't notice something lying on top.
@@ -181,7 +181,7 @@ The Obstruction Demo has a button under a panel. You can't press it with your fi
 
 <!-- part: code/section-05/src/test/java/course/WaitingTest.java -->
 ```java
-waitFor(By.id("fullTarget")).click();
+waitFor(AppiumBy.id("fullTarget")).click();
 ```
 
 No error. The test goes on. Then it asks the app what it felt:
@@ -204,8 +204,8 @@ Find a row, and keep it. Then refresh the screen, so new rows come in. Then pres
 
 <!-- part: code/section-05/src/test/java/course/WaitingTest.java -->
 ```java
-var row = waitFor(By.id("busyRowA"));
-phone.findElement(By.id("busyRefresh")).click();
+var row = waitFor(AppiumBy.id("busyRowA"));
+phone.findElement(AppiumBy.id("busyRefresh")).click();
 ```
 
 ```
@@ -218,7 +218,7 @@ The fix is to look again:
 
 <!-- part: code/section-05/src/test/java/course/WaitingTest.java -->
 ```java
-phone.findElement(By.id("busyRowA")).click();
+phone.findElement(AppiumBy.id("busyRowA")).click();
 ```
 
 ```

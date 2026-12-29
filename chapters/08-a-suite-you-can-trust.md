@@ -20,14 +20,15 @@ A class that stands for one screen is called a **page object**. This is the logi
 ```java
 package course.pages;
 
+import io.appium.java_client.AppiumBy;
 import io.appium.java_client.android.AndroidDriver;
 import org.openqa.selenium.By;
 
 public class LoginPage extends Page {
-    private static final By USERNAME = By.id("username");
-    private static final By PASSWORD = By.id("password");
-    private static final By LOG_IN = By.id("loginBtn");
-    private static final By ERROR = By.id("loginError");
+    private static final By USERNAME = AppiumBy.id("username");
+    private static final By PASSWORD = AppiumBy.id("password");
+    private static final By LOG_IN = AppiumBy.id("loginBtn");
+    private static final By ERROR = AppiumBy.id("loginError");
 
     public LoginPage(AndroidDriver phone) {
         super(phone, USERNAME);
@@ -147,7 +148,7 @@ That line doesn't look for anything yet. The search happens each time you touch 
 | Stale elements are less of a worry | When something isn't found, the error comes from a line that only says click |
 | | It's more to explain to the next person |
 
-This course uses plain `By`. Pick one style per project. A mix is the only wrong answer.
+This course uses plain `AppiumBy`. Pick one style per project. A mix is the only wrong answer.
 
 ## A row is an object too
 
@@ -178,7 +179,7 @@ public class Row {
     }
 
     private void press(String button) {
-        phone.findElement(By.xpath("//*[@text='" + item + "']/following-sibling::*[@resource-id='" + button + "'][1]")).click();
+        phone.findElement(AppiumBy.xpath("//*[@text='" + item + "']/following-sibling::*[@resource-id='" + button + "'][1]")).click();
     }
 }
 ```
@@ -193,7 +194,7 @@ Anything that repeats can be done like this: cards in a shop, messages in an inb
 
 | | Where |
 |---|---|
-| Names, such as `By.id("username")` | Page |
+| Names, such as `AppiumBy.id("username")` | Page |
 | Waiting | Page |
 | What a person can do on the screen | Page |
 | What should be true | Test |
@@ -253,23 +254,23 @@ It fails, and the app is fine. The second test was leaning on the first, like tw
 ```java
 package course;
 
+import io.appium.java_client.AppiumBy;
 import org.junit.jupiter.api.Test;
-import org.openqa.selenium.By;
 
 class StandingTest extends PhoneTest {
 
     @Test
     void oneSave() {
         openDemo("Storage Demo");
-        waitFor(By.id("saveOneMoreBtn")).click();
+        waitFor(AppiumBy.id("saveOneMoreBtn")).click();
         waitForText("storedCount", "stored: 1");
     }
 
     @Test
     void twoSaves() {
         openDemo("Storage Demo");
-        waitFor(By.id("saveOneMoreBtn")).click();
-        phone.findElement(By.id("saveOneMoreBtn")).click();
+        waitFor(AppiumBy.id("saveOneMoreBtn")).click();
+        phone.findElement(AppiumBy.id("saveOneMoreBtn")).click();
         waitForText("storedCount", "stored: 2");
     }
 }
@@ -295,15 +296,15 @@ package course;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import io.appium.java_client.AppiumBy;
 import org.junit.jupiter.api.RepeatedTest;
-import org.openqa.selenium.By;
 
 class FlakyTest extends PhoneTest {
 
     @RepeatedTest(6)
     void newRowsArrive() throws Exception {
         openDemo("Busy Demo");
-        waitFor(By.id("busyRefresh")).click();
+        waitFor(AppiumBy.id("busyRefresh")).click();
         Thread.sleep(700);
         assertTrue(phone.getPageSource().contains("generation 2"));
     }
@@ -326,16 +327,16 @@ The cause is the sleep. Most of the time, 700 milliseconds is enough. Once, it w
 ```java
 package course;
 
+import io.appium.java_client.AppiumBy;
 import org.junit.jupiter.api.RepeatedTest;
-import org.openqa.selenium.By;
 
 class SteadyTest extends PhoneTest {
 
     @RepeatedTest(6)
     void newRowsArrive() {
         openDemo("Busy Demo");
-        waitFor(By.id("busyRefresh")).click();
-        waitFor(By.xpath("//*[contains(@text, 'generation 2')]"));
+        waitFor(AppiumBy.id("busyRefresh")).click();
+        waitFor(AppiumBy.xpath("//*[contains(@text, 'generation 2')]"));
     }
 }
 ```

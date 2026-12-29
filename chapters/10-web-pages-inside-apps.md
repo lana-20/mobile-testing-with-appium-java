@@ -52,17 +52,17 @@ Appium calls the worlds **contexts**. First ask which ones there are, then step 
 ```java
 void stepInAndOut() {
     openDemo("WebViews");
-    waitFor(By.id("webviewBtn")).click();
-    waitFor(By.id("webview"));
+    waitFor(AppiumBy.id("webviewBtn")).click();
+    waitFor(AppiumBy.id("webview"));
     waiting().until(p -> phone.getContextHandles().contains(PAGE));
     System.out.println("contexts: " + phone.getContextHandles());
     phone.context(PAGE);
     System.out.println("link: " + phone.findElement(By.cssSelector("a")).getText());
     System.out.println("app's back button, from inside: " + phone.findElements(By.cssSelector("#backBtn")).size());
-    System.out.println("By.id in a page: " + assertThrows(InvalidArgumentException.class,
-            () -> phone.findElement(By.id("backBtn"))).getMessage().lines().findFirst().orElse(""));
+    System.out.println("AppiumBy.id in a page: " + assertThrows(InvalidArgumentException.class,
+            () -> phone.findElement(AppiumBy.id("backBtn"))).getMessage().lines().findFirst().orElse(""));
     phone.context("NATIVE_APP");
-    System.out.println("app's back button, from outside: " + phone.findElements(By.id("backBtn")).size());
+    System.out.println("app's back button, from outside: " + phone.findElements(AppiumBy.id("backBtn")).size());
 }
 ```
 
@@ -70,7 +70,7 @@ void stepInAndOut() {
 contexts: [NATIVE_APP, WEBVIEW_dev.mobium.mobiumapp]
 link: Learn more
 app's back button, from inside: 0
-By.id in a page: invalid argument: invalid locator
+AppiumBy.id in a page: invalid argument: invalid locator
 app's back button, from outside: 1
 ```
 
@@ -79,13 +79,13 @@ app's back button, from outside: 1
 Inside, you use what web testers use: CSS selectors. Two things may surprise you:
 
 - **The app's own Back button is gone.** It's right there on the screen, but from inside the page, it doesn't exist. When something you can clearly see can't be found, ask yourself which side of the glass you're on.
-- **`By.id` doesn't work at all.** ChromeDriver doesn't take that kind of request. Use a CSS selector with a hash sign in front of the ID.
+- **`AppiumBy.id` doesn't work at all.** ChromeDriver doesn't take that kind of request. Use a CSS selector with a hash sign in front of the ID.
 
 | | Outside, the app | Inside, the page |
 |---|---|---|
 | Go there | `phone.context("NATIVE_APP")` | `phone.context("WEBVIEW_dev.mobium.mobiumapp")` |
-| Find by ID | `By.id("backBtn")` | `By.cssSelector("#theId")` |
-| Find by test ID | `By.id("backBtn")` | `By.cssSelector("[data-testid=fText]")` |
+| Find by ID | `AppiumBy.id("backBtn")` | `By.cssSelector("#theId")` |
+| Find by test ID | `AppiumBy.id("backBtn")` | `By.cssSelector("[data-testid=fText]")` |
 | `executeScript` | Appium's extras, `mobile: ...` | Real JavaScript |
 
 ## Fill in a form, and come back out
@@ -96,8 +96,8 @@ This page has a box to write in, and a tick:
 ```java
 void fillInAWebForm() {
     openDemo("WebViews");
-    waitFor(By.id("webformBtn")).click();
-    waitFor(By.id("formWebview"));
+    waitFor(AppiumBy.id("webformBtn")).click();
+    waitFor(AppiumBy.id("formWebview"));
     waiting().until(p -> phone.getContextHandles().contains(PAGE));
     phone.context(PAGE);
     try {
@@ -108,8 +108,8 @@ void fillInAWebForm() {
     } finally {
         phone.context("NATIVE_APP");
     }
-    phone.findElement(By.id("backBtn")).click();
-    waitFor(By.id("webformBtn"));
+    phone.findElement(AppiumBy.id("backBtn")).click();
+    waitFor(AppiumBy.id("webformBtn"));
 }
 ```
 
@@ -151,7 +151,7 @@ Don't take the first one because it's the one at the top. Nothing promises that 
 
 | It says | It means |
 |---|---|
-| `invalid argument: invalid locator` | You're inside a page, and used `By.id` |
+| `invalid argument: invalid locator` | You're inside a page, and used `AppiumBy.id` |
 | `no such element`, for something you can see | You may be on the wrong side. Print `phone.getContext()` |
 | `No Chromedriver found` | Start Appium with the option above |
 | Only `NATIVE_APP` in the list | The page hasn't loaded, or the app doesn't let anyone look inside |
@@ -173,7 +173,7 @@ And a question to think about. Say the page is your shop's payment page, and it 
 
 One and two are `fillInAWebForm`, with your name in it. The proof that you're back is a button that only that screen has, `webformBtn`.
 
-Three: if you stayed inside and asked for the button by its ID, you got `invalid argument: invalid locator`, not the message about nothing being found. If you ever see that one, check two things. Am I inside a page? And am I using `By.id`?
+Three: if you stayed inside and asked for the button by its ID, you got `invalid argument: invalid locator`, not the message about nothing being found. If you ever see that one, check two things. Am I inside a page? And am I using `AppiumBy.id`?
 
 As for the bank, test up to the glass, and just after it. Do we send the right amount? When the bank says yes, do we say thank you? When it says no, can people try again? What happens inside is the bank's job.
 
@@ -206,7 +206,7 @@ As for the bank, test up to the glass, and just after it. Do we send the right a
 
 **4.** Inside a page, how do you find the element with the ID `total`?
 
-- A. `By.id("total")`
+- A. `AppiumBy.id("total")`
 - B. `By.cssSelector("#total")`
 - C. `AppiumBy.accessibilityId("total")`
 - D. You can't

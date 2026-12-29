@@ -16,7 +16,7 @@ Java's own methods only know click. For the rest, you ask the driver directly:
 ```java
 void longPress() {
     openGesture("Tap and Press");
-    phone.executeScript("mobile: longClickGesture", Map.of("elementId", waitFor(By.id("pressTarget")), "duration", 1000));
+    phone.executeScript("mobile: longClickGesture", Map.of("elementId", waitFor(AppiumBy.id("pressTarget")), "duration", 1000));
     waitForText("lastGesture", "long press");
 }
 ```
@@ -47,12 +47,12 @@ To drag something, you need two answers. What do I pick up? And where do I let g
 ```java
 void drag() {
     openGesture("Drag");
-    var from = waitFor(By.id("dragSource"));
-    var to = phone.findElement(By.id("dropZone")).getRect();
+    var from = waitFor(AppiumBy.id("dragSource"));
+    var to = phone.findElement(AppiumBy.id("dropZone")).getRect();
     phone.executeScript("mobile: dragGesture", Map.of("elementId", from,
             "endX", to.x + to.width / 2, "endY", to.y + to.height / 2));
     waitForText("lastDrag", "dropped yes");
-    System.out.println(phone.findElement(By.id("lastDrag")).getText());
+    System.out.println(phone.findElement(AppiumBy.id("lastDrag")).getText());
 }
 ```
 
@@ -87,11 +87,11 @@ A **scroll** is a finger that moves and stops. A **swipe** is a finger that lets
 ```java
 void swipeToACard() {
     openDemo("Pager Demo");
-    var pager = waitFor(By.id("pager"));
-    for (int i = 0; i < 8 && phone.findElements(By.id("card3")).isEmpty(); i++) {
+    var pager = waitFor(AppiumBy.id("pager"));
+    for (int i = 0; i < 8 && phone.findElements(AppiumBy.id("card3")).isEmpty(); i++) {
         phone.executeScript("mobile: scrollGesture", Map.of("elementId", pager, "direction", "right", "percent", 0.5));
     }
-    waitFor(By.id("card3")).click();
+    waitFor(AppiumBy.id("card3")).click();
     waitForText("pagerTapped", "Card 3");
 }
 ```
@@ -110,12 +110,12 @@ A dialog stops everything until you answer. It takes a moment to show up, so wai
 ```java
 void answerADialog() {
     openDemo("Dialog Demo");
-    waitFor(By.id("twoButtonBtn")).click();
+    waitFor(AppiumBy.id("twoButtonBtn")).click();
     var alert = waiting().until(alertIsPresent());
     System.out.println("dialog: " + alert.getText().replace('\n', '|'));
     phone.executeScript("mobile: acceptAlert", Map.of("buttonLabel", "KEEP EDITING"));
     waitForText("dialogOutcome", "Keep");
-    System.out.println(phone.findElement(By.id("dialogOutcome")).getText());
+    System.out.println(phone.findElement(AppiumBy.id("dialogOutcome")).getText());
 }
 ```
 
@@ -151,8 +151,8 @@ void sayNoToLocation() {
             "permissions", List.of("android.permission.ACCESS_FINE_LOCATION", "android.permission.ACCESS_COARSE_LOCATION")));
     phone.activateApp(APP);
     openDemo("Dialog Demo");
-    waitFor(By.id("locationBtn")).click();
-    waitFor(By.xpath("//*[contains(@resource-id, 'permission_deny')]")).click();
+    waitFor(AppiumBy.id("locationBtn")).click();
+    waitFor(AppiumBy.xpath("//*[contains(@resource-id, 'permission_deny')]")).click();
     waitForText("dialogOutcome", "location: denied");
 }
 ```
@@ -171,7 +171,7 @@ You're writing a message. Something else pops up, so you go and look, and then y
 ```java
 void goAwayAndComeBack() {
     openDemo("Interruption Demo");
-    waitFor(By.id("keptDraft")).sendKeys("Dear Dana");
+    waitFor(AppiumBy.id("keptDraft")).sendKeys("Dear Dana");
     phone.runAppInBackground(Duration.ofSeconds(3));
     waitForText("keptDraft", "Dear Dana");
 }

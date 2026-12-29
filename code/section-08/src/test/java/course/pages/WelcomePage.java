@@ -1,10 +1,11 @@
 package course.pages;
 
+import io.appium.java_client.AppiumBy;
 import io.appium.java_client.android.AndroidDriver;
 import org.openqa.selenium.By;
 
 public class WelcomePage extends Page {
-    private static final By GREETING = By.id("welcomeText");
+    private static final By GREETING = AppiumBy.id("welcomeText");
 
     public WelcomePage(AndroidDriver phone) {
         super(phone, GREETING);
@@ -15,7 +16,7 @@ public class WelcomePage extends Page {
     }
 
     public LoginPage logOut() {
-        phone.findElement(By.id("logoutBtn")).click();
+        phone.findElement(AppiumBy.id("logoutBtn")).click();
         return new LoginPage(phone);
     }
 }

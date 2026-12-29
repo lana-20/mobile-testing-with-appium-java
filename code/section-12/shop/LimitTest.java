@@ -3,10 +3,10 @@ package course;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 
+import io.appium.java_client.AppiumBy;
 import java.util.Map;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.openqa.selenium.By;
 
 class LimitTest extends PhoneTest {
     static final String SHOP = "dev.mobium.shop";
@@ -18,7 +18,7 @@ class LimitTest extends PhoneTest {
             openLink("mobiumshop://bugs?on=" + System.getenv("BUG"));
         }
         openLink("mobiumshop://reset");
-        waitFor(By.id("catalogList"));
+        waitFor(AppiumBy.id("catalogList"));
     }
 
     void openLink(String url) {
@@ -28,11 +28,11 @@ class LimitTest extends PhoneTest {
 
     @Test
     void tenMugsAtMost() {
-        waitFor(By.id("product_mug")).click();
+        waitFor(AppiumBy.id("product_mug")).click();
         for (int mugs = 1; mugs < 10; mugs++) {
-            waitFor(By.id("qtyPlus")).click();
+            waitFor(AppiumBy.id("qtyPlus")).click();
         }
-        assertEquals("10", waitFor(By.id("qtyValue")).getText());
-        assertFalse(phone.findElement(By.id("qtyPlus")).isEnabled(), "Plus still works at 10");
+        assertEquals("10", waitFor(AppiumBy.id("qtyValue")).getText());
+        assertFalse(phone.findElement(AppiumBy.id("qtyPlus")).isEnabled(), "Plus still works at 10");
     }
 }

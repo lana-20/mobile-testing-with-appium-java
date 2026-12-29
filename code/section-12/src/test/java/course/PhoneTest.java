@@ -63,7 +63,7 @@ abstract class PhoneTest {
     }
 
     void waitForText(String id, String text) {
-        waiting().until(textToBePresentInElementLocated(By.id(id), text));
+        waiting().until(textToBePresentInElementLocated(AppiumBy.id(id), text));
     }
 
     void openDemo(String name) {
@@ -74,8 +74,8 @@ abstract class PhoneTest {
 
     void logIn(String username, String password) {
         openDemo("Login Demo");
-        waitFor(By.id("username")).sendKeys(username);
-        phone.findElement(By.id("password")).sendKeys(password);
-        phone.findElement(By.id("loginBtn")).click();
+        waitFor(AppiumBy.id("username")).sendKeys(username);
+        phone.findElement(AppiumBy.id("password")).sendKeys(password);
+        phone.findElement(AppiumBy.id("loginBtn")).click();
     }
 }

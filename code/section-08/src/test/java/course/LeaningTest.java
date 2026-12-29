@@ -1,11 +1,11 @@
 package course;
 
+import io.appium.java_client.AppiumBy;
 import io.appium.java_client.android.options.UiAutomator2Options;
 import org.junit.jupiter.api.MethodOrderer;
 import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestMethodOrder;
-import org.openqa.selenium.By;
 
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 class LeaningTest extends PhoneTest {
@@ -19,7 +19,7 @@ class LeaningTest extends PhoneTest {
     @Order(1)
     void firstSave() {
         openDemo("Storage Demo");
-        waitFor(By.id("saveOneMoreBtn")).click();
+        waitFor(AppiumBy.id("saveOneMoreBtn")).click();
         waitForText("storedCount", "stored: 1");
     }
 
@@ -27,7 +27,7 @@ class LeaningTest extends PhoneTest {
     @Order(2)
     void secondSave() {
         openDemo("Storage Demo");
-        waitFor(By.id("saveOneMoreBtn")).click();
+        waitFor(AppiumBy.id("saveOneMoreBtn")).click();
         waitForText("storedCount", "stored: 2");
     }
 }

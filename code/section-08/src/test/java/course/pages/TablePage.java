@@ -1,12 +1,12 @@
 package course.pages;
 
+import io.appium.java_client.AppiumBy;
 import io.appium.java_client.android.AndroidDriver;
-import org.openqa.selenium.By;
 
 public class TablePage extends Page {
 
     public TablePage(AndroidDriver phone) {
-        super(phone, By.id("table"));
+        super(phone, AppiumBy.id("table"));
     }
 
     public Row row(String item) {
@@ -14,7 +14,7 @@ public class TablePage extends Page {
     }
 
     public String outcome(String expected) {
-        return textOnceItSays(By.id("tableOutcome"), expected);
+        return textOnceItSays(AppiumBy.id("tableOutcome"), expected);
     }
 
     public class Row {
@@ -33,7 +33,7 @@ public class TablePage extends Page {
         }
 
         private void press(String button) {
-            phone.findElement(By.xpath("//*[@text='" + item + "']/following-sibling::*[@resource-id='" + button + "'][1]")).click();
+            phone.findElement(AppiumBy.xpath("//*[@text='" + item + "']/following-sibling::*[@resource-id='" + button + "'][1]")).click();
         }
     }
 }

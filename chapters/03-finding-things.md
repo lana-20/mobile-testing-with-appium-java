@@ -65,7 +65,7 @@ The iPhone has an accessibility ID, too, but there it means something else. If t
 
 <!-- part: code/section-01/src/test/java/course/LoginTest.java -->
 ```java
-phone.findElement(By.id("loginBtn")).click();
+phone.findElement(AppiumBy.id("loginBtn")).click();
 ```
 
 That's the **resource ID**. A developer wrote it, and users never see it. You can translate the app, move the button, or paint it green, and it's still `loginBtn`. It's also the only one on the screen:
@@ -90,7 +90,7 @@ This is what it's called in their world:
 | UIKit or SwiftUI | An accessibility identifier |
 | Flutter | `Semantics(identifier: ...)` |
 
-## By.id finds nothing, and you can see the ID
+## AppiumBy.id finds nothing, and you can see the ID
 
 The list says the box has the ID `username`. You ask for the ID `username`. And you get nothing:
 
@@ -121,7 +121,7 @@ What does Appium do when your words fit two things? The login screen has a headi
 
 <!-- part: code/section-03/src/test/java/course/FindingTest.java -->
 ```java
-var words = By.xpath("//*[contains(@text, 'Log ')]");
+var words = AppiumBy.xpath("//*[contains(@text, 'Log ')]");
 System.out.println("matches: " + phone.findElements(words).size());
 System.out.println("findElement took: " + phone.findElement(words).getText());
 ```
@@ -141,7 +141,7 @@ There are two methods, and one letter between them:
 So count while you're choosing a name:
 
 ```java
-phone.findElements(By.id("loginBtn")).size()
+phone.findElements(AppiumBy.id("loginBtn")).size()
 ```
 
 If it's more than one, your name isn't good enough yet. Do it once. You don't have to leave it in the test.
@@ -154,7 +154,7 @@ A first try might be: find Item 3, go up to its row, and take the Delete in ther
 
 <!-- part: code/section-03/src/test/java/course/FindingTest.java -->
 ```java
-phone.findElement(By.xpath("//*[@text='Item 3']/..//*[@resource-id='rowDelete']")).click();
+phone.findElement(AppiumBy.xpath("//*[@text='Item 3']/..//*[@resource-id='rowDelete']")).click();
 ```
 
 It reads well. You'll find lines like it all over the internet.
@@ -169,14 +169,14 @@ So say it another way. Start at Item 3, and take the next Delete after it:
 
 <!-- part: code/section-03/src/test/java/course/FindingTest.java -->
 ```java
-phone.findElement(By.xpath("//*[@text='Item 3']/following-sibling::*[@resource-id='rowDelete'][1]")).click();
+phone.findElement(AppiumBy.xpath("//*[@text='Item 3']/following-sibling::*[@resource-id='rowDelete'][1]")).click();
 ```
 
 This time it's right. How do you know? Because the app writes down what it did, and the test reads it:
 
 <!-- part: code/section-03/src/test/java/course/FindingTest.java -->
 ```java
-assertEquals("Delete: Item 3", phone.findElement(By.id("tableOutcome")).getText());
+assertEquals("Delete: Item 3", phone.findElement(AppiumBy.id("tableOutcome")).getText());
 ```
 
 Without that last line, the first version would have been green.
@@ -212,11 +212,17 @@ So here's the order:
 
 | Try | In Java | It breaks when |
 |---|---|---|
-| 1. The developer's ID | `By.id("loginBtn")` | Somebody renames it |
+| 1. The developer's ID | `AppiumBy.id("loginBtn")` | Somebody renames it |
 | 2. Accessibility ID | `AppiumBy.accessibilityId("Login Demo")` | The words change, or get translated |
-| 3. XPath, short, starting from words | `By.xpath("//*[@text='Item 5']/following-sibling::*[@resource-id='rowDelete'][1]")` | The screen is built differently |
+| 3. XPath, short, starting from words | `AppiumBy.xpath("//*[@text='Item 5']/following-sibling::*[@resource-id='rowDelete'][1]")` | The screen is built differently |
 
 If you write an XPath with more than two steps in it, stop, and go and ask for an ID.
+
+### Read more
+
+[Finding elements with robust locator strategies](https://www.daisyladybug.com/blog/locators/) is my longer guide to choosing locators, for Selenium and Appium. It also covers the iPhone's class chains and predicates.
+
+Its examples are in Python. In Java, `AppiumBy.ACCESSIBILITY_ID` becomes `AppiumBy.accessibilityId(...)`. It also puts the accessibility ID first, because one name can then work on Android and iPhone. This course starts with the developer's ID, because users never see it and translation doesn't change it.
 
 ## Exercise
 
@@ -242,7 +248,7 @@ Stuck, or finished? Compare with `yourTurn` at the end of [`FindingTest.java`](.
 
 ## Quiz
 
-**1.** The list shows `resource-id="username"`, and `By.id("username")` finds nothing. What's a likely reason?
+**1.** The list shows `resource-id="username"`, and `AppiumBy.id("username")` finds nothing. What's a likely reason?
 
 - A. The box is hidden
 - B. The driver is adding the app's name in front

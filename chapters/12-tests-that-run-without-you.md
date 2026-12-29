@@ -135,12 +135,12 @@ Use the shop from [chapter 7](07-write-a-test-with-an-agent.md), where you can b
 <!-- part: code/section-12/shop/LimitTest.java -->
 ```java
 void tenMugsAtMost() {
-    waitFor(By.id("product_mug")).click();
+    waitFor(AppiumBy.id("product_mug")).click();
     for (int mugs = 1; mugs < 10; mugs++) {
-        waitFor(By.id("qtyPlus")).click();
+        waitFor(AppiumBy.id("qtyPlus")).click();
     }
-    assertEquals("10", waitFor(By.id("qtyValue")).getText());
-    assertFalse(phone.findElement(By.id("qtyPlus")).isEnabled(), "Plus still works at 10");
+    assertEquals("10", waitFor(AppiumBy.id("qtyValue")).getText());
+    assertFalse(phone.findElement(AppiumBy.id("qtyPlus")).isEnabled(), "Plus still works at 10");
 }
 ```
 

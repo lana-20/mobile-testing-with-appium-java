@@ -9,7 +9,6 @@ import java.net.URI;
 import java.time.Duration;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
-import org.openqa.selenium.By;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 class IPhoneFindingTest {
@@ -30,7 +29,7 @@ class IPhoneFindingTest {
             System.out.println("its name: " + button.getAttribute("name"));
             button.click();
 
-            var username = new WebDriverWait(phone, Duration.ofSeconds(10)).until(visibilityOfElementLocated(By.id("username")));
+            var username = new WebDriverWait(phone, Duration.ofSeconds(10)).until(visibilityOfElementLocated(AppiumBy.id("username")));
             username.sendKeys("mob");
             username.sendKeys("ium");
             System.out.println("typed twice: " + username.getText());

@@ -28,7 +28,7 @@ Plain `./mvnw test` runs everything in the folder, so it ends in red. Three clas
 @Test
 void rightPassword() {
     logIn("mobium", "hunter2");
-    assertEquals("Welcome, mobium!", waitFor(By.id("welcomeText")).getText());
+    assertEquals("Welcome, mobium!", waitFor(AppiumBy.id("welcomeText")).getText());
 }
 ```
 
@@ -77,7 +77,7 @@ When they fit a smoke alarm, they hold a bit of smoke under it. If it stays quie
 <!-- part: code/section-06/src/test/java/course/PictureTest.java -->
 ```java
 logIn("mobium", "wrongpass");
-assertEquals("Welcome, mobium!", waitFor(By.id("loginError")).getText());
+assertEquals("Welcome, mobium!", waitFor(AppiumBy.id("loginError")).getText());
 ```
 
 ```
@@ -133,7 +133,7 @@ How often does somebody type their password correctly the first time? The wrong 
 @Test
 void wrongPassword() {
     logIn("mobium", "wrongpass");
-    assertEquals("Incorrect username or password.", waitFor(By.id("loginError")).getText());
+    assertEquals("Incorrect username or password.", waitFor(AppiumBy.id("loginError")).getText());
 }
 ```
 
@@ -153,7 +153,7 @@ Think of a step in the dark. You don't trip in the middle of the floor. You trip
 @ValueSource(strings = {"abc", "abcd"})
 void threeLettersOrMoreIsFine(String username) {
     logIn(username, "hunter2");
-    assertEquals("Incorrect username or password.", waitFor(By.id("loginError")).getText());
+    assertEquals("Incorrect username or password.", waitFor(AppiumBy.id("loginError")).getText());
 }
 ```
 
@@ -168,7 +168,7 @@ There's another edge on this screen, for the password. It wants six, so try five
 @Test
 void passwordOfFiveIsTooShort() {
     logIn("mobium", "12345");
-    assertEquals("Password must be at least 6 characters.", waitFor(By.id("passError")).getText());
+    assertEquals("Password must be at least 6 characters.", waitFor(AppiumBy.id("passError")).getText());
 }
 ```
 
@@ -234,7 +234,7 @@ Can one test work on both Android and an iPhone? Yes, if the developers used the
 
 <!-- part: code/section-06/src/test/java/course/BothPhonesTest.java -->
 ```java
-waitFor(phone, By.id("username")).sendKeys("mobium");
+waitFor(phone, AppiumBy.id("username")).sendKeys("mobium");
 ```
 
 Two things did need care. The first is finding something by its spoken name, so that has a small method of its own:

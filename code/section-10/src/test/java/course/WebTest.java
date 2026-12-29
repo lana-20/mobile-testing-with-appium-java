@@ -3,6 +3,7 @@ package course;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
+import io.appium.java_client.AppiumBy;
 import java.util.TreeSet;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
@@ -14,24 +15,24 @@ class WebTest extends PhoneTest {
     @Test
     void stepInAndOut() {
         openDemo("WebViews");
-        waitFor(By.id("webviewBtn")).click();
-        waitFor(By.id("webview"));
+        waitFor(AppiumBy.id("webviewBtn")).click();
+        waitFor(AppiumBy.id("webview"));
         waiting().until(p -> phone.getContextHandles().contains(PAGE));
         System.out.println("contexts: " + phone.getContextHandles());
         phone.context(PAGE);
         System.out.println("link: " + phone.findElement(By.cssSelector("a")).getText());
         System.out.println("app's back button, from inside: " + phone.findElements(By.cssSelector("#backBtn")).size());
-        System.out.println("By.id in a page: " + assertThrows(InvalidArgumentException.class,
-                () -> phone.findElement(By.id("backBtn"))).getMessage().lines().findFirst().orElse(""));
+        System.out.println("AppiumBy.id in a page: " + assertThrows(InvalidArgumentException.class,
+                () -> phone.findElement(AppiumBy.id("backBtn"))).getMessage().lines().findFirst().orElse(""));
         phone.context("NATIVE_APP");
-        System.out.println("app's back button, from outside: " + phone.findElements(By.id("backBtn")).size());
+        System.out.println("app's back button, from outside: " + phone.findElements(AppiumBy.id("backBtn")).size());
     }
 
     @Test
     void fillInAWebForm() {
         openDemo("WebViews");
-        waitFor(By.id("webformBtn")).click();
-        waitFor(By.id("formWebview"));
+        waitFor(AppiumBy.id("webformBtn")).click();
+        waitFor(AppiumBy.id("formWebview"));
         waiting().until(p -> phone.getContextHandles().contains(PAGE));
         phone.context(PAGE);
         try {
@@ -42,15 +43,15 @@ class WebTest extends PhoneTest {
         } finally {
             phone.context("NATIVE_APP");
         }
-        phone.findElement(By.id("backBtn")).click();
-        waitFor(By.id("webformBtn"));
+        phone.findElement(AppiumBy.id("backBtn")).click();
+        waitFor(AppiumBy.id("webformBtn"));
     }
 
     @Test
     void twoPages() {
         openDemo("WebViews");
-        waitFor(By.id("dualBtn")).click();
-        waitFor(By.id("webviewBottom"));
+        waitFor(AppiumBy.id("dualBtn")).click();
+        waitFor(AppiumBy.id("webviewBottom"));
         waiting().until(p -> phone.getContextHandles().contains(PAGE));
         System.out.println("contexts: " + phone.getContextHandles());
         phone.context(PAGE);

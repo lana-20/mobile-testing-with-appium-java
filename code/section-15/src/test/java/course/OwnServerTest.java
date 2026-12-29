@@ -13,7 +13,6 @@ import java.util.Base64;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
-import org.openqa.selenium.By;
 import org.openqa.selenium.OutputType;
 
 class OwnServerTest {
@@ -58,7 +57,7 @@ class OwnServerTest {
             found.click();
 
             phone.setSetting("disableIdLocatorAutocompletion", true);
-            assertEquals(1, phone.findElements(By.id("username")).size());
+            assertEquals(1, phone.findElements(AppiumBy.id("username")).size());
         } finally {
             phone.quit();
         }

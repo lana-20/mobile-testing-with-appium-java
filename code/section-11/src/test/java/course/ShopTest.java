@@ -47,8 +47,8 @@ class ShopTest {
     }
 
     void addAMug() {
-        waitFor(By.id("product_mug")).click();
-        waitFor(By.id("addToCart")).click();
+        waitFor(AppiumBy.id("product_mug")).click();
+        waitFor(AppiumBy.id("addToCart")).click();
         waitFor(AppiumBy.accessibilityId("Cart, 1 item"));
     }
 
@@ -62,30 +62,30 @@ class ShopTest {
     }
 
     String cart() {
-        return phone.findElement(By.xpath("//*[starts-with(@content-desc, 'Cart, ')]")).getAttribute("content-desc");
+        return phone.findElement(AppiumBy.xpath("//*[starts-with(@content-desc, 'Cart, ')]")).getAttribute("content-desc");
     }
 
     @Test
     void aWrongLink() {
         openLink("mobiumshop://bugs?on=banana");
-        System.out.println("wrong link: " + waitFor(By.id("linkError")).getText());
-        phone.findElement(By.id("linkErrorOk")).click();
+        System.out.println("wrong link: " + waitFor(AppiumBy.id("linkError")).getText());
+        phone.findElement(AppiumBy.id("linkErrorOk")).click();
     }
 
     @Test
     void sideways() {
         addAMug();
-        waitFor(By.id("viewCart")).click();
-        waitFor(By.id("checkoutBtn")).click();
-        waitFor(By.id("ship_pickup")).click();
-        waitFor(By.id("continueDelivery")).click();
-        waitFor(By.id("field_name")).sendKeys("Ada Lovelace");
+        waitFor(AppiumBy.id("viewCart")).click();
+        waitFor(AppiumBy.id("checkoutBtn")).click();
+        waitFor(AppiumBy.id("ship_pickup")).click();
+        waitFor(AppiumBy.id("continueDelivery")).click();
+        waitFor(AppiumBy.id("field_name")).sendKeys("Ada Lovelace");
         System.out.println("upright: " + phone.manage().window().getSize());
         try {
             phone.rotate(ScreenOrientation.LANDSCAPE);
             System.out.println("sideways: " + phone.manage().window().getSize()
-                    + ", screen: " + waitFor(By.id("screenTitle")).getText());
-            assertEquals("Ada Lovelace", waitFor(By.id("field_name")).getText());
+                    + ", screen: " + waitFor(AppiumBy.id("screenTitle")).getText());
+            assertEquals("Ada Lovelace", waitFor(AppiumBy.id("field_name")).getText());
         } finally {
             phone.rotate(ScreenOrientation.PORTRAIT);
         }

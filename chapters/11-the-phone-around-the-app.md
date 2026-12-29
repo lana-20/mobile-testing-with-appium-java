@@ -58,7 +58,7 @@ void startEmpty() {
 void stoppingKeepsYourThings() {
     startEmpty();
     openDemo("Storage Demo");
-    waitFor(By.id("saveOneMoreBtn")).click();
+    waitFor(AppiumBy.id("saveOneMoreBtn")).click();
     waitForText("storedCount", "stored: 1");
     phone.terminateApp(APP);
     phone.activateApp(APP);
@@ -139,17 +139,17 @@ Now the shop. Put a mug in the cart, go to the checkout, type a name, and turn t
 ```java
 void sideways() {
     addAMug();
-    waitFor(By.id("viewCart")).click();
-    waitFor(By.id("checkoutBtn")).click();
-    waitFor(By.id("ship_pickup")).click();
-    waitFor(By.id("continueDelivery")).click();
-    waitFor(By.id("field_name")).sendKeys("Ada Lovelace");
+    waitFor(AppiumBy.id("viewCart")).click();
+    waitFor(AppiumBy.id("checkoutBtn")).click();
+    waitFor(AppiumBy.id("ship_pickup")).click();
+    waitFor(AppiumBy.id("continueDelivery")).click();
+    waitFor(AppiumBy.id("field_name")).sendKeys("Ada Lovelace");
     System.out.println("upright: " + phone.manage().window().getSize());
     try {
         phone.rotate(ScreenOrientation.LANDSCAPE);
         System.out.println("sideways: " + phone.manage().window().getSize()
-                + ", screen: " + waitFor(By.id("screenTitle")).getText());
-        assertEquals("Ada Lovelace", waitFor(By.id("field_name")).getText());
+                + ", screen: " + waitFor(AppiumBy.id("screenTitle")).getText());
+        assertEquals("Ada Lovelace", waitFor(AppiumBy.id("field_name")).getText());
     } finally {
         phone.rotate(ScreenOrientation.PORTRAIT);
     }
@@ -174,10 +174,10 @@ Let's go to Paris:
 void paris() {
     allowLocation();
     openDemo("Location Demo");
-    waitFor(By.id("coords"));
+    waitFor(AppiumBy.id("coords"));
     phone.setLocation(new Location(48.8584, 2.2945));
     waitForText("coords", "48.858");
-    System.out.println(phone.findElement(By.id("coords")).getText());
+    System.out.println(phone.findElement(AppiumBy.id("coords")).getText());
 }
 ```
 
@@ -200,7 +200,7 @@ You're halfway through a message, and your mother calls. It's the oldest interru
 ```java
 void thePhoneRings() {
     openDemo("Interruption Demo");
-    waitFor(By.id("keptDraft")).sendKeys("Dear Dana");
+    waitFor(AppiumBy.id("keptDraft")).sendKeys("Dear Dana");
     phone.executeScript("mobile: gsmCall", Map.of("phoneNumber", "5551234567", "action", "call"));
     phone.executeScript("mobile: gsmCall", Map.of("phoneNumber", "5551234567", "action", "cancel"));
     waitForText("keptDraft", "Dear Dana");
@@ -224,7 +224,7 @@ void noNetwork() {
     try {
         System.out.println("network: " + phone.executeScript("mobile: getConnectivity", Map.of("services", List.of("wifi", "data"))));
         logIn("mobium", "hunter2");
-        assertEquals("Welcome, mobium!", waitFor(By.id("welcomeText")).getText());
+        assertEquals("Welcome, mobium!", waitFor(AppiumBy.id("welcomeText")).getText());
     } finally {
         phone.executeScript("mobile: setConnectivity", Map.of("wifi", true, "data", true));
     }

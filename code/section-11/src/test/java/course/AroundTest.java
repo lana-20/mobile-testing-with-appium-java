@@ -8,7 +8,6 @@ import io.appium.java_client.Location;
 import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
-import org.openqa.selenium.By;
 import org.openqa.selenium.InvalidElementStateException;
 import org.openqa.selenium.ScreenOrientation;
 
@@ -24,7 +23,7 @@ class AroundTest extends PhoneTest {
     void stoppingKeepsYourThings() {
         startEmpty();
         openDemo("Storage Demo");
-        waitFor(By.id("saveOneMoreBtn")).click();
+        waitFor(AppiumBy.id("saveOneMoreBtn")).click();
         waitForText("storedCount", "stored: 1");
         phone.terminateApp(APP);
         phone.activateApp(APP);
@@ -39,7 +38,7 @@ class AroundTest extends PhoneTest {
     void permissionAlreadyGiven() {
         allowLocation();
         openDemo("Dialog Demo");
-        waitFor(By.id("locationBtn")).click();
+        waitFor(AppiumBy.id("locationBtn")).click();
         waitForText("dialogOutcome", "location: granted");
     }
 
@@ -67,16 +66,16 @@ class AroundTest extends PhoneTest {
     void paris() {
         allowLocation();
         openDemo("Location Demo");
-        waitFor(By.id("coords"));
+        waitFor(AppiumBy.id("coords"));
         phone.setLocation(new Location(48.8584, 2.2945));
         waitForText("coords", "48.858");
-        System.out.println(phone.findElement(By.id("coords")).getText());
+        System.out.println(phone.findElement(AppiumBy.id("coords")).getText());
     }
 
     @Test
     void thePhoneRings() {
         openDemo("Interruption Demo");
-        waitFor(By.id("keptDraft")).sendKeys("Dear Dana");
+        waitFor(AppiumBy.id("keptDraft")).sendKeys("Dear Dana");
         phone.executeScript("mobile: gsmCall", Map.of("phoneNumber", "5551234567", "action", "call"));
         phone.executeScript("mobile: gsmCall", Map.of("phoneNumber", "5551234567", "action", "cancel"));
         waitForText("keptDraft", "Dear Dana");
@@ -88,7 +87,7 @@ class AroundTest extends PhoneTest {
         try {
             System.out.println("network: " + phone.executeScript("mobile: getConnectivity", Map.of("services", List.of("wifi", "data"))));
             logIn("mobium", "hunter2");
-            assertEquals("Welcome, mobium!", waitFor(By.id("welcomeText")).getText());
+            assertEquals("Welcome, mobium!", waitFor(AppiumBy.id("welcomeText")).getText());
         } finally {
             phone.executeScript("mobile: setConnectivity", Map.of("wifi", true, "data", true));
         }
@@ -98,7 +97,7 @@ class AroundTest extends PhoneTest {
     void yourTurn() {
         startEmpty();
         openDemo("Storage Demo");
-        waitFor(By.id("saveOneMoreBtn")).click();
+        waitFor(AppiumBy.id("saveOneMoreBtn")).click();
         waitForText("storedCount", "stored: 1");
         phone.executeScript("mobile: setConnectivity", Map.of("wifi", false, "data", false));
         try {

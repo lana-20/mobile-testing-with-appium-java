@@ -7,7 +7,6 @@ import java.time.Duration;
 import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
-import org.openqa.selenium.By;
 
 class FingersTest extends PhoneTest {
 
@@ -19,36 +18,36 @@ class FingersTest extends PhoneTest {
     @Test
     void longPress() {
         openGesture("Tap and Press");
-        phone.executeScript("mobile: longClickGesture", Map.of("elementId", waitFor(By.id("pressTarget")), "duration", 1000));
+        phone.executeScript("mobile: longClickGesture", Map.of("elementId", waitFor(AppiumBy.id("pressTarget")), "duration", 1000));
         waitForText("lastGesture", "long press");
     }
 
     @Test
     void drag() {
         openGesture("Drag");
-        var from = waitFor(By.id("dragSource"));
-        var to = phone.findElement(By.id("dropZone")).getRect();
+        var from = waitFor(AppiumBy.id("dragSource"));
+        var to = phone.findElement(AppiumBy.id("dropZone")).getRect();
         phone.executeScript("mobile: dragGesture", Map.of("elementId", from,
                 "endX", to.x + to.width / 2, "endY", to.y + to.height / 2));
         waitForText("lastDrag", "dropped yes");
-        System.out.println(phone.findElement(By.id("lastDrag")).getText());
+        System.out.println(phone.findElement(AppiumBy.id("lastDrag")).getText());
     }
 
     @Test
     void swipeToACard() {
         openDemo("Pager Demo");
-        var pager = waitFor(By.id("pager"));
-        for (int i = 0; i < 8 && phone.findElements(By.id("card3")).isEmpty(); i++) {
+        var pager = waitFor(AppiumBy.id("pager"));
+        for (int i = 0; i < 8 && phone.findElements(AppiumBy.id("card3")).isEmpty(); i++) {
             phone.executeScript("mobile: scrollGesture", Map.of("elementId", pager, "direction", "right", "percent", 0.5));
         }
-        waitFor(By.id("card3")).click();
+        waitFor(AppiumBy.id("card3")).click();
         waitForText("pagerTapped", "Card 3");
     }
 
     @Test
     void aSwipeGoesTooFar() {
         openDemo("Pager Demo");
-        var pager = waitFor(By.id("pager"));
+        var pager = waitFor(AppiumBy.id("pager"));
         phone.executeScript("mobile: swipeGesture", Map.of("elementId", pager, "direction", "left", "percent", 0.75));
         System.out.println("cards after one swipe: " + cards());
         phone.executeScript("mobile: swipeGesture", Map.of("elementId", pager, "direction", "left", "percent", 0.75));
@@ -56,19 +55,19 @@ class FingersTest extends PhoneTest {
     }
 
     String cards() {
-        return phone.findElements(By.xpath("//*[starts-with(@resource-id, 'card')]")).stream()
+        return phone.findElements(AppiumBy.xpath("//*[starts-with(@resource-id, 'card')]")).stream()
                 .map(card -> card.getAttribute("resource-id")).toList().toString();
     }
 
     @Test
     void answerADialog() {
         openDemo("Dialog Demo");
-        waitFor(By.id("twoButtonBtn")).click();
+        waitFor(AppiumBy.id("twoButtonBtn")).click();
         var alert = waiting().until(alertIsPresent());
         System.out.println("dialog: " + alert.getText().replace('\n', '|'));
         phone.executeScript("mobile: acceptAlert", Map.of("buttonLabel", "KEEP EDITING"));
         waitForText("dialogOutcome", "Keep");
-        System.out.println(phone.findElement(By.id("dialogOutcome")).getText());
+        System.out.println(phone.findElement(AppiumBy.id("dialogOutcome")).getText());
     }
 
     @Test
@@ -78,15 +77,15 @@ class FingersTest extends PhoneTest {
                 "permissions", List.of("android.permission.ACCESS_FINE_LOCATION", "android.permission.ACCESS_COARSE_LOCATION")));
         phone.activateApp(APP);
         openDemo("Dialog Demo");
-        waitFor(By.id("locationBtn")).click();
-        waitFor(By.xpath("//*[contains(@resource-id, 'permission_deny')]")).click();
+        waitFor(AppiumBy.id("locationBtn")).click();
+        waitFor(AppiumBy.xpath("//*[contains(@resource-id, 'permission_deny')]")).click();
         waitForText("dialogOutcome", "location: denied");
     }
 
     @Test
     void goAwayAndComeBack() {
         openDemo("Interruption Demo");
-        waitFor(By.id("keptDraft")).sendKeys("Dear Dana");
+        waitFor(AppiumBy.id("keptDraft")).sendKeys("Dear Dana");
         phone.runAppInBackground(Duration.ofSeconds(3));
         waitForText("keptDraft", "Dear Dana");
     }
@@ -94,9 +93,9 @@ class FingersTest extends PhoneTest {
     @Test
     void theLateDialog() {
         openDemo("Dialog Demo");
-        waitFor(By.id("lateAlertBtn")).click();
-        waitFor(By.xpath("//*[@text='Session expiring']"));
-        phone.findElement(By.xpath("//android.widget.Button[translate(@text, 'STAY', 'stay')='stay']")).click();
+        waitFor(AppiumBy.id("lateAlertBtn")).click();
+        waitFor(AppiumBy.xpath("//*[@text='Session expiring']"));
+        phone.findElement(AppiumBy.xpath("//android.widget.Button[translate(@text, 'STAY', 'stay')='stay']")).click();
         waitForText("dialogOutcome", "late: Stay");
     }
 }

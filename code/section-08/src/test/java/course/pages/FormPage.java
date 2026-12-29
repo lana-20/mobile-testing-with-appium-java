@@ -1,10 +1,10 @@
 package course.pages;
 
+import io.appium.java_client.AppiumBy;
 import io.appium.java_client.android.AndroidDriver;
 import io.appium.java_client.pagefactory.AndroidFindBy;
 import io.appium.java_client.pagefactory.AppiumFieldDecorator;
 import io.appium.java_client.support.PageFactory;
-import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 
 public class FormPage extends Page {
@@ -16,7 +16,7 @@ public class FormPage extends Page {
     private WebElement darkMode;
 
     public FormPage(AndroidDriver phone) {
-        super(phone, By.id("formState"));
+        super(phone, AppiumBy.id("formState"));
         PageFactory.initElements(new AppiumFieldDecorator(phone), this);
     }
 
@@ -31,12 +31,12 @@ public class FormPage extends Page {
     }
 
     public FormPage choosePlan(String plan) {
-        phone.findElement(By.id("plan" + plan)).click();
+        phone.findElement(AppiumBy.id("plan" + plan)).click();
         return this;
     }
 
     public String state(String expected) {
-        return textOnceItSays(By.id("formState"), expected);
+        return textOnceItSays(AppiumBy.id("formState"), expected);
     }
 
     private static void turnOn(WebElement box) {

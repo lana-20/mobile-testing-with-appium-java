@@ -8,7 +8,6 @@ import io.appium.java_client.android.options.UiAutomator2Options;
 import java.net.URI;
 import java.time.Duration;
 import org.junit.jupiter.api.Test;
-import org.openqa.selenium.By;
 
 class LoginTest {
 
@@ -23,10 +22,10 @@ class LoginTest {
             phone.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
             phone.setSetting("disableIdLocatorAutocompletion", true);
             phone.findElement(AppiumBy.accessibilityId("Login Demo")).click();
-            phone.findElement(By.id("username")).sendKeys("mobium");
-            phone.findElement(By.id("password")).sendKeys("hunter2");
-            phone.findElement(By.id("loginBtn")).click();
-            assertEquals("Welcome, mobium!", phone.findElement(By.id("welcomeText")).getText());
+            phone.findElement(AppiumBy.id("username")).sendKeys("mobium");
+            phone.findElement(AppiumBy.id("password")).sendKeys("hunter2");
+            phone.findElement(AppiumBy.id("loginBtn")).click();
+            assertEquals("Welcome, mobium!", phone.findElement(AppiumBy.id("welcomeText")).getText());
         } finally {
             phone.quit();
         }

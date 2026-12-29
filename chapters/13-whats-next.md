@@ -65,8 +65,8 @@ Four rules hold, and rule five doesn't. The test wrote "Dear Sam" in the second 
 
 <!-- part: code/section-13/src/test/java/course/FinalTest.java -->
 ```java
-assertEquals("Dear Dana", phone.findElement(By.id("keptDraft")).getText());
-assertEquals("Dear Sam", phone.findElement(By.id("lostDraft")).getText());
+assertEquals("Dear Dana", phone.findElement(AppiumBy.id("keptDraft")).getText());
+assertEquals("Dear Sam", phone.findElement(AppiumBy.id("lostDraft")).getText());
 ```
 
 There are two boxes on that screen. If you only tested the first, you've got five green tests, and a bug on its way to your users. The rule said *nothing* you've written. So you have to write in everything.

@@ -1,13 +1,14 @@
 package course.pages;
 
+import io.appium.java_client.AppiumBy;
 import io.appium.java_client.android.AndroidDriver;
 import org.openqa.selenium.By;
 
 public class LoginPage extends Page {
-    private static final By USERNAME = By.id("username");
-    private static final By PASSWORD = By.id("password");
-    private static final By LOG_IN = By.id("loginBtn");
-    private static final By ERROR = By.id("loginError");
+    private static final By USERNAME = AppiumBy.id("username");
+    private static final By PASSWORD = AppiumBy.id("password");
+    private static final By LOG_IN = AppiumBy.id("loginBtn");
+    private static final By ERROR = AppiumBy.id("loginError");
 
     public LoginPage(AndroidDriver phone) {
         super(phone, USERNAME);

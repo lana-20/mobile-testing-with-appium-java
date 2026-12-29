@@ -63,12 +63,12 @@ That's what you're paying for. If it had written the test from what it knows abo
 
 <!-- part: code/section-07/src/test/java/course/CartTest.java -->
 ```java
-waitFor(By.id("lineMinus_mug")).click();
-waitFor(By.id("removeCancel")).click();
+waitFor(AppiumBy.id("lineMinus_mug")).click();
+waitFor(AppiumBy.id("removeCancel")).click();
 expect("lineQty_mug", "1");
 ```
 
-Minus, cancel, and there's still one.
+Minus, cancel, and there's still one. The request said `By`, so the agent wrote `By`. The rest of the course says `AppiumBy`, so that's the one thing I changed.
 
 But notice what kind of test this is. It says, the app should do what it did today. If there's a bug in there today, the test will now protect it. An agent can tell you what the app does. Only a person can tell you what it should do.
 
@@ -190,7 +190,7 @@ Here's the one for this project:
 ```md
 # Rules for these tests
 
-- Tests extend `ShopTest`. Find elements with `By.id` first, then `AppiumBy.accessibilityId`.
+- Tests extend `ShopTest`. Find elements with `AppiumBy.id` first, then `AppiumBy.accessibilityId`.
 - Never use `Thread.sleep`, coordinates, or an empty `catch`. Wait for the thing itself.
 - Use the versions in `pom.xml`. Ask before you add a library.
 - Expected values come from me, not from the app. If you don't know what is right, ask.

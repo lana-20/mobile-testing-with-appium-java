@@ -235,9 +235,9 @@ The course runs tests from the terminal, because the same line works everywhere.
 Try an experiment. Take out the line that starts with `assertEquals`, and change the password to a wrong one:
 
 ```java
-phone.findElement(By.id("username")).sendKeys("mobium");
-phone.findElement(By.id("password")).sendKeys("wrongpass");
-phone.findElement(By.id("loginBtn")).click();
+phone.findElement(AppiumBy.id("username")).sendKeys("mobium");
+phone.findElement(AppiumBy.id("password")).sendKeys("wrongpass");
+phone.findElement(AppiumBy.id("loginBtn")).click();
 ```
 
 The real password is `hunter2`, so this shouldn't work. Run it:
@@ -257,7 +257,7 @@ So ask. Put the check back:
 
 <!-- part: code/section-01/src/test/java/course/LoginTest.java -->
 ```java
-assertEquals("Welcome, mobium!", phone.findElement(By.id("welcomeText")).getText());
+assertEquals("Welcome, mobium!", phone.findElement(AppiumBy.id("welcomeText")).getText());
 ```
 
 With the same wrong password, you get:

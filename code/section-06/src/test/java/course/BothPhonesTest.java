@@ -45,11 +45,11 @@ class BothPhonesTest {
         var phone = new AppiumDriver(URI.create(server).toURL(), options());
         try {
             waitFor(phone, spoken("Login Demo")).click();
-            waitFor(phone, By.id("username")).sendKeys("mobium");
-            waitFor(phone, By.id("password")).sendKeys(password);
+            waitFor(phone, AppiumBy.id("username")).sendKeys("mobium");
+            waitFor(phone, AppiumBy.id("password")).sendKeys(password);
             phone.executeScript("mobile: hideKeyboard", IPHONE ? Map.of("keys", List.of("return", "done", "go")) : Map.of());
-            waitFor(phone, By.id("loginBtn")).click();
-            assertEquals(expected, waitFor(phone, By.id(id)).getText());
+            waitFor(phone, AppiumBy.id("loginBtn")).click();
+            assertEquals(expected, waitFor(phone, AppiumBy.id(id)).getText());
         } finally {
             phone.quit();
         }

@@ -2,6 +2,7 @@ package course;
 
 import static org.openqa.selenium.support.ui.ExpectedConditions.visibilityOfElementLocated;
 
+import io.appium.java_client.AppiumBy;
 import io.appium.java_client.android.AndroidDriver;
 import io.appium.java_client.android.options.UiAutomator2Options;
 import java.net.URI;
@@ -29,7 +30,7 @@ abstract class ShopTest {
             openLink("mobiumshop://bugs?on=" + System.getenv("BUG"));
         }
         openLink("mobiumshop://reset");
-        waitFor(By.id("catalogList"));
+        waitFor(AppiumBy.id("catalogList"));
     }
 
     @AfterEach

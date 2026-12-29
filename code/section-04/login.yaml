@@ -1,0 +1,21 @@
+name: Log in
+appId: dev.mobium.mobiumapp
+---
+- launchApp
+- waitUntil:
+    text: Login Demo
+- tap:
+    accessibilityId: Login Demo
+- type:
+    value: mobium
+    into:
+      accessibilityId: username
+- type:
+    value: hunter2
+    into:
+      accessibilityId: password
+- back
+- tap:
+    accessibilityId: Log In
+- waitUntil:
+    text: Welcome, mobium!

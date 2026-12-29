@@ -1,0 +1,20 @@
+# Checks the course itself. You don't need this file in your own project.
+name: Course checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lessons:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - name: Lessons match the code
+        run: python3 tools/lessons.py --check

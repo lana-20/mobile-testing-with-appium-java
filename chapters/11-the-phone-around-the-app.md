@@ -264,6 +264,8 @@ What would hurt most to lose? ______________________
 
 An empty box is a question for your team. Those are often the most useful thing on the page.
 
+Want more rows? My [mobile app testing checklist](https://www.daisyladybug.com/blog/mobile-testing-checklist/) has twelve things to look at, and you can tick them off in your browser as you go.
+
 Then do one in Java, on the practice app. Save something in the Storage Demo, switch the network off, stop the app, and open it again. Is it still there? Leave the phone the way you found it.
 
 One answer is `yourTurn`, at the end of [`AroundTest.java`](../code/section-11/src/test/java/course/AroundTest.java).
